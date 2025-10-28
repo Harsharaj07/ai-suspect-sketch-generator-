@@ -1,0 +1,4 @@
+generated_sketches/
+__pycache__/
+.venv/
+.env
