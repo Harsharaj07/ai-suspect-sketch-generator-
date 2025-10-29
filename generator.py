@@ -47,6 +47,7 @@ class SuspectSketchGenerator:
     def generate_sketch(self, description, case_number="", height=512, width=512, 
                       num_inference_steps=30, guidance_scale=7.5, seed=None):
         """Generate a suspect sketch based on the text description."""
+        num_inference_steps = min(num_inference_steps, 49)
         # Set seed for reproducibility if provided
         if seed is not None:
             generator = torch.Generator(device=self.device).manual_seed(seed)

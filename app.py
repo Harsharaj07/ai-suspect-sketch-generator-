@@ -252,7 +252,7 @@ if model_loaded:
             latest_sketch = st.session_state.generated_sketches[-1]
             
             # Display the image
-            st.image(latest_sketch["image"], caption=f"Suspect Sketch - Case #{latest_sketch['case_number']}", use_column_width=True)
+            st.image(latest_sketch["image"], caption=f"Suspect Sketch - Case #{latest_sketch['case_number']}", use_container_width=True)
             
             # Sketch metadata
             with st.expander("Sketch Details", expanded=True):
@@ -295,7 +295,7 @@ if model_loaded:
         for i, item in enumerate(reversed(st.session_state.generated_sketches[:-1])):
             case_display = f"Case #{item['case_number']}" if item['case_number'] else f"Sketch {i+1}"
             with st.expander(f"Previous {case_display}: {item['description'][:50]}...", expanded=False):
-                st.image(item["image"], use_column_width=True)
+                st.image(item["image"], use_container_width=True)
                 st.write(f"**Description:** {item['description']}")
                 st.write(f"**Generated On:** {item['timestamp']}")
                 
